@@ -20,47 +20,46 @@ public:
         memory = start;
     }
 
-    int calculate(char op, int right)
+    Calculator& calculate(int value, char op)
     {
         switch (op)
         {
         case '+':
-            memory += right;
+            memory += value;
             break;
         case '-':
-            memory -= right;
+            memory -= value;
             break;
         case '*':
-            memory *= right;
+            memory *= value;
             break;
         case '/':
-            if (right != 0)
-                memory /= right;
+            if (value != 0)
+                memory /= value;
             break;
         }
-        return memory;
+        return *this;
     }
 
-    int calculate(int left, char op, int right)
+    static int calculate(int left, int right, char op)
     {
         switch (op)
         {
         case '+':
-            memory = left + right;
-            break;
+            return left + right;
         case '-':
-            memory = left - right;
-            break;
+            return left - right;
         case '*':
-            memory = left * right;
-            break;
+            return left * right;
         case '/':
-            if (right != 0)
-                memory = left / right;
-            else
-                memory = 0;
-            break;
+            return (right != 0) ? (left / right) : 0;
+        default:
+            return 0;
         }
+    }
+
+    int GetCurrentValue() const
+    {
         return memory;
     }
 
@@ -70,13 +69,14 @@ private:
 
 int main()
 {
-    Calculator calc1 = 10;
-    cout << calc1.calculate('-', 10) << endl;
+    Calculator my_calc;
+    my_calc.calculate(2, '+').calculate(4, '-').calculate(5, '*');
+    cout << my_calc.GetCurrentValue() << endl;
 
     cout << "---" << endl;
 
-    Calculator calc2;
-    cout << calc2.calculate(50, '/', 5) << endl;
+    int result = Calculator::calculate(10, 10, '+');
+    cout << result << endl;
 
     return 0;
 }
