@@ -20,6 +20,53 @@ public:
         memory = start;
     }
 
+    Calculator& operator+(int value)
+    {
+        memory += value;
+        return *this;
+    }
+
+    Calculator& operator-(int value)
+    {
+        memory -= value;
+        return *this;
+    }
+
+    Calculator& operator*(int value)
+    {
+        memory *= value;
+        return *this;
+    }
+
+    Calculator& operator/(int value)
+    {
+        if (value != 0)
+        {
+            memory /= value;
+        }
+        return *this;
+    }
+
+    Calculator& operator+=(int value)
+    {
+        return *this + value;
+    }
+
+    Calculator& operator-=(int value)
+    {
+        return *this - value;
+    }
+
+    Calculator& operator*=(int value)
+    {
+        return *this * value;
+    }
+
+    Calculator& operator/=(int value)
+    {
+        return *this / value;
+    }
+
     Calculator& calculate(int value, char op)
     {
         switch (op)
@@ -69,14 +116,10 @@ private:
 
 int main()
 {
-    Calculator my_calc;
-    my_calc.calculate(2, '+').calculate(4, '-').calculate(5, '*');
-    cout << my_calc.GetCurrentValue() << endl;
+    Calculator obj;
 
-    cout << "---" << endl;
-
-    int result = Calculator::calculate(10, 10, '+');
-    cout << result << endl;
+    obj + 5 * 10;
+    cout << obj.GetCurrentValue() << endl;
 
     return 0;
 }
