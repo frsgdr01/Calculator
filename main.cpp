@@ -1,19 +1,14 @@
 #include <iostream>
+#include <stdexcept>
 
 using namespace std;
 
 class Calculator
 {
 public:
-    Calculator()
-    {
-        memory = 0;
-    }
+    Calculator() : memory(0) {}
 
-    Calculator(int startValue)
-    {
-        memory = startValue;
-    }
+    Calculator(int startValue) : memory(startValue) {}
 
     void setStartValue(int start)
     {
@@ -40,10 +35,11 @@ public:
 
     Calculator& operator/(int value)
     {
-        if (value != 0)
+        if (value == 0)
         {
-            memory /= value;
+            throw runtime_error("Division by zero");
         }
+        memory /= value;
         return *this;
     }
 
@@ -81,9 +77,12 @@ public:
             memory *= value;
             break;
         case '/':
-            if (value != 0)
-                memory /= value;
+            if (value == 0)
+                throw runtime_error("Division by zero");
+            memory /= value;
             break;
+        default:
+            throw invalid_argument("Invalid operator");
         }
         return *this;
     }
@@ -99,9 +98,11 @@ public:
         case '*':
             return left * right;
         case '/':
-            return (right != 0) ? (left / right) : 0;
+            if (right == 0)
+                throw runtime_error("Division by zero");
+            return left / right;
         default:
-            return 0;
+            throw invalid_argument("Invalid operator");
         }
     }
 
@@ -118,8 +119,36 @@ int main()
 {
     Calculator obj;
 
-    obj + 5 * 10;
-    cout << obj.GetCurrentValue() << endl;
+    try
+    {
+        obj + 5;
+        cout << obj.GetCurrentValue() << endl;
+        obj / 0;
+    }
+    catch (const exception& e)
+    {
+        cout << e.what() << endl;
+    }
+
+    try
+    {
+        obj.calculate(10, '%');
+    }
+    catch (const exception& e)
+    {
+        cout << e.what() << endl;
+    }
+
+    try
+    {
+        int res = Calculator::calculate(10, 2, '+');
+        cout << res << endl;
+        Calculator::calculate(10, 0, '/');
+    }
+    catch (const exception& e)
+    {
+        cout << e.what() << endl;
+    }
 
     return 0;
 }
