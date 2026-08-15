@@ -3,149 +3,73 @@
 
 using namespace std;
 
-class Calculator
+class Vector
 {
-public:
-    Calculator() : memory(0) {}
-
-    Calculator(int startValue) : memory(startValue) {}
-
-    void setStartValue(int start)
-    {
-        memory = start;
-    }
-
-    Calculator& operator+(int value)
-    {
-        memory += value;
-        return *this;
-    }
-
-    Calculator& operator-(int value)
-    {
-        memory -= value;
-        return *this;
-    }
-
-    Calculator& operator*(int value)
-    {
-        memory *= value;
-        return *this;
-    }
-
-    Calculator& operator/(int value)
-    {
-        if (value == 0)
-        {
-            throw runtime_error("Division by zero");
-        }
-        memory /= value;
-        return *this;
-    }
-
-    Calculator& operator+=(int value)
-    {
-        return *this + value;
-    }
-
-    Calculator& operator-=(int value)
-    {
-        return *this - value;
-    }
-
-    Calculator& operator*=(int value)
-    {
-        return *this * value;
-    }
-
-    Calculator& operator/=(int value)
-    {
-        return *this / value;
-    }
-
-    Calculator& calculate(int value, char op)
-    {
-        switch (op)
-        {
-        case '+':
-            memory += value;
-            break;
-        case '-':
-            memory -= value;
-            break;
-        case '*':
-            memory *= value;
-            break;
-        case '/':
-            if (value == 0)
-                throw runtime_error("Division by zero");
-            memory /= value;
-            break;
-        default:
-            throw invalid_argument("Invalid operator");
-        }
-        return *this;
-    }
-
-    static int calculate(int left, int right, char op)
-    {
-        switch (op)
-        {
-        case '+':
-            return left + right;
-        case '-':
-            return left - right;
-        case '*':
-            return left * right;
-        case '/':
-            if (right == 0)
-                throw runtime_error("Division by zero");
-            return left / right;
-        default:
-            throw invalid_argument("Invalid operator");
-        }
-    }
-
-    int GetCurrentValue() const
-    {
-        return memory;
-    }
-
 private:
-    int memory;
+    int* data;
+    size_t capacity;
+    size_t size;
+
+public:
+    Vector() : data(nullptr), capacity(0), size(0) {}
+
+    ~Vector()
+    {
+        delete[] data;
+    }
+
+    void push_back(int value)
+    {
+        if (size >= capacity)
+        {
+            size_t newCapacity = (capacity == 0) ? 1 : capacity * 2;
+            int* newData = new int[newCapacity];
+            for (size_t i = 0; i < size; ++i)
+            {
+                newData[i] = data[i];
+            }
+            delete[] data;
+            data = newData;
+            capacity = newCapacity;
+        }
+        data[size++] = value;
+    }
+
+    size_t getSize() const { return size; }
+
+    int& operator[](size_t index)
+    {
+        if (index >= size)
+        {
+            throw out_of_range("Index out of range");
+        }
+        return data[index];
+    }
+
+    const int& operator[](size_t index) const
+    {
+        if (index >= size)
+        {
+            throw out_of_range("Index out of range");
+        }
+        return data[index];
+    }
 };
 
 int main()
 {
-    Calculator obj;
+    Vector vec;
+    vec.push_back(10);
+    vec.push_back(20);
+    vec.push_back(30);
 
     try
     {
-        obj + 5;
-        cout << obj.GetCurrentValue() << endl;
-        obj / 0;
+        cout << vec[0] << endl;
+        cout << vec[1] << endl;
+        cout << vec[5] << endl;
     }
-    catch (const exception& e)
-    {
-        cout << e.what() << endl;
-    }
-
-    try
-    {
-        obj.calculate(10, '%');
-    }
-    catch (const exception& e)
-    {
-        cout << e.what() << endl;
-    }
-
-    try
-    {
-        int res = Calculator::calculate(10, 2, '+');
-        cout << res << endl;
-        Calculator::calculate(10, 0, '/');
-    }
-    catch (const exception& e)
+    catch (const out_of_range& e)
     {
         cout << e.what() << endl;
     }
