@@ -1,66 +1,113 @@
 #include <iostream>
+#include <stdexcept>
 
 using namespace std;
 
 class Calculator
 {
 public:
-    Calculator()
-    {
-        memory = 0;
-    }
+    Calculator() : memory(0) {}
 
-    Calculator(int startValue)
-    {
-        memory = startValue;
-    }
+    Calculator(int startValue) : memory(startValue) {}
 
     void setStartValue(int start)
     {
         memory = start;
     }
 
-    int calculate(char op, int right)
+    Calculator& operator+(int value)
     {
-        switch (op)
-        {
-        case '+':
-            memory += right;
-            break;
-        case '-':
-            memory -= right;
-            break;
-        case '*':
-            memory *= right;
-            break;
-        case '/':
-            if (right != 0)
-                memory /= right;
-            break;
-        }
-        return memory;
+        memory += value;
+        return *this;
     }
 
-    int calculate(int left, char op, int right)
+    Calculator& operator-(int value)
+    {
+        memory -= value;
+        return *this;
+    }
+
+    Calculator& operator*(int value)
+    {
+        memory *= value;
+        return *this;
+    }
+
+    Calculator& operator/(int value)
+    {
+        if (value == 0)
+        {
+            throw runtime_error("Division by zero");
+        }
+        memory /= value;
+        return *this;
+    }
+
+    Calculator& operator+=(int value)
+    {
+        return *this + value;
+    }
+
+    Calculator& operator-=(int value)
+    {
+        return *this - value;
+    }
+
+    Calculator& operator*=(int value)
+    {
+        return *this * value;
+    }
+
+    Calculator& operator/=(int value)
+    {
+        return *this / value;
+    }
+
+    Calculator& calculate(int value, char op)
     {
         switch (op)
         {
         case '+':
-            memory = left + right;
+            memory += value;
             break;
         case '-':
-            memory = left - right;
+            memory -= value;
             break;
         case '*':
-            memory = left * right;
+            memory *= value;
             break;
         case '/':
-            if (right != 0)
-                memory = left / right;
-            else
-                memory = 0;
+            if (value == 0)
+                throw runtime_error("Division by zero");
+            memory /= value;
             break;
+        default:
+            throw invalid_argument("Invalid operator");
         }
+        return *this;
+    }
+
+    static int calculate(int left, int right, char op)
+    {
+        switch (op)
+        {
+        case '+':
+            return left + right;
+        case '-':
+            return left - right;
+        case '*':
+            return left * right;
+        case '/':
+            if (right == 0)
+                throw runtime_error("Division by zero");
+            return left / right;
+        default:
+            throw invalid_argument("Invalid operator");
+        }
+    }
+
+    int GetCurrentValue() const
+    {
         return memory;
     }
 
@@ -70,13 +117,38 @@ private:
 
 int main()
 {
-    Calculator calc1 = 10;
-    cout << calc1.calculate('-', 10) << endl;
+    Calculator obj;
 
-    cout << "---" << endl;
+    try
+    {
+        obj + 5;
+        cout << obj.GetCurrentValue() << endl;
+        obj / 0;
+    }
+    catch (const exception& e)
+    {
+        cout << e.what() << endl;
+    }
 
-    Calculator calc2;
-    cout << calc2.calculate(50, '/', 5) << endl;
+    try
+    {
+        obj.calculate(10, '%');
+    }
+    catch (const exception& e)
+    {
+        cout << e.what() << endl;
+    }
+
+    try
+    {
+        int res = Calculator::calculate(10, 2, '+');
+        cout << res << endl;
+        Calculator::calculate(10, 0, '/');
+    }
+    catch (const exception& e)
+    {
+        cout << e.what() << endl;
+    }
 
     return 0;
 }
