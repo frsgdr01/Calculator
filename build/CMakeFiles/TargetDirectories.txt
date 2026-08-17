@@ -1,0 +1,3 @@
+C:/Users/frsgd/OneDrive/Desktop/Calculator/build/CMakeFiles/Calculator.dir
+C:/Users/frsgd/OneDrive/Desktop/Calculator/build/CMakeFiles/edit_cache.dir
+C:/Users/frsgd/OneDrive/Desktop/Calculator/build/CMakeFiles/rebuild_cache.dir
