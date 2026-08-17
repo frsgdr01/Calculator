@@ -37,6 +37,11 @@ public:
 
     size_t getSize() const { return size; }
 
+    explicit operator bool() const
+    {
+        return size > 0;
+    }
+
     int& operator[](size_t index)
     {
         if (index >= size)
@@ -59,9 +64,24 @@ public:
 int main()
 {
     Vector vec;
+
+    if (vec)
+    {
+        cout << "Vector is not empty" << endl;
+    }
+    else
+    {
+        cout << "Vector is empty" << endl;
+    }
+
     vec.push_back(10);
     vec.push_back(20);
     vec.push_back(30);
+
+    if (vec)
+    {
+        cout << "Vector is not empty" << endl;
+    }
 
     try
     {
